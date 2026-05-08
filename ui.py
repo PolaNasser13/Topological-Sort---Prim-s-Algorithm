@@ -18,7 +18,6 @@ class GraphAlgorithmApp:
         self.edges = []
         self.adjacency = {}
         self.selectedalgorithm = tk.StringVar(value="Topological Sort")
-
         self.buildUI()
 
     def buildUI(self):
@@ -140,10 +139,7 @@ class GraphAlgorithmApp:
                 text=f"{name}  ({self.graphtype}, {len(self.nodes)} nodes, {len(self.edges)} edges)",
                 fg="black")
             self.drawgraph()
-            self.write(f"File:  {name}\n"
-                       f"Type:  {self.graphtype}\n"
-                       f"Nodes: {self.nodes}\n"
-                       f"Edges: {self.edges}\n")
+
         except Exception as e:
             messagebox.showerror("Error", str(e))
 
@@ -167,14 +163,9 @@ class GraphAlgorithmApp:
                        f"Order: {','.join(str(n) for n in order)}\n"
                        f"Nodes processed: {len(order)}\n")
             self.drawgraph()
-
         elif algo == "Prim's Algorithm":
             mstedges, totalcost = result
-            lines = [f"\n[Prim's MST]"]
-            for u, v, w in mstedges:
-                lines.append(f"  {u} --({w})-- {v}")
-            lines.append(f"Total cost: {totalcost}")
-            self.write("\n".join(lines) + "\n")
+            self.write(f"\nTotal cost: {totalcost} \n")
             self.drawgraph(mstedges=mstedges)
 
     def clear(self):

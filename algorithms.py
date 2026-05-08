@@ -43,7 +43,7 @@ def detectCycle(nodes, adjacency):
 #                 queue.append(neighbor)
 #     return order
 
-def BFS(nodes, adjacency):
+def topolgicalBFS(nodes, adjacency):
     indegree = computeIndegrees(nodes, adjacency)
     queue = deque()
     for n in nodes:
@@ -64,7 +64,7 @@ def BFS(nodes, adjacency):
 def topologicalSort(nodes, adjacency):
     if detectCycle(nodes, adjacency):
         return None, "Graph contains a cycle (not a DAG)"
-    order = BFS(nodes, adjacency)
+    order = topolgicalBFS(nodes, adjacency)
     return order, None
 
 
