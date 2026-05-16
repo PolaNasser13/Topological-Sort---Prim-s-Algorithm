@@ -68,6 +68,28 @@ def topologicalSort(nodes, adjacency):
     return order, None
 
 
+# def topologicalSort(nodes, adjacency):
+#     indegree = {node: 0 for node in nodes}
+#     for node in nodes:
+#         for neighbor in adjacency[node]:
+#             indegree[neighbor] += 1
+#     queue = deque()
+#     for node in nodes:
+#         if indegree[node] == 0:
+#             queue.append(node)
+#     order = []
+#     while queue:
+#         current = queue.popleft()
+#         order.append(current)
+#         for neighbor in adjacency[current]:
+#             indegree[neighbor] -= 1
+#             if indegree[neighbor] == 0:
+#                 queue.append(neighbor)
+#     if len(order) != len(nodes):
+#         return None, "Graph contains a cycle (not a DAG)"
+#     return order, None
+
+
 def prim(nodes, adjacency):
     if not nodes:
         return None, "Graph has no nodes"
